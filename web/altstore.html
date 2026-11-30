@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Гонорар адвоката для iPhone</title>
+<meta name="description" content="Завантажити та встановити застосунок «Гонорар адвоката» на iPhone та iPad через AltStore Classic. Безкоштовно, без реєстрації.">
 <style>
   :root{
     --navy:#0f1f3d; --navy-light:#16294b; --cream:#faf8f3;
@@ -13,6 +14,7 @@
   body{
     margin:0; background:var(--cream); color:var(--navy);
     font-family:Georgia,'Times New Roman',serif; line-height:1.6;
+    -webkit-text-size-adjust:100%;
   }
   header{
     background:linear-gradient(160deg,var(--navy-light),var(--navy));
@@ -24,10 +26,14 @@
   main{max-width:640px; margin:0 auto; padding:1.6rem 1.2rem 3rem}
   .cta{
     display:block; text-align:center; background:var(--gold); color:var(--navy);
-    text-decoration:none; font-weight:700; padding:.95rem 1rem;
-    border-radius:12px; margin:1.4rem 0 .6rem; font-size:1.02rem;
+    text-decoration:none; font-weight:700; padding:1.05rem 1rem;
+    border-radius:12px; margin:1.4rem 0 .5rem; font-size:1.05rem;
+    border:1px solid rgba(15,31,61,.12);
   }
-  .hint{font-size:.85rem; color:#5b6472; text-align:center; margin:0 0 1.8rem}
+  .cta:active{transform:translateY(1px)}
+  .hint{font-size:.85rem; text-align:center; color:#5b6472; margin:0 0 1.4rem}
+  .alt{text-align:center; font-size:.86rem; margin:0 0 1.8rem}
+  .alt a{color:var(--navy); text-decoration:underline; text-underline-offset:3px}
   ol{padding-left:1.25rem} li{margin:.55rem 0}
   .note{
     background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold);
@@ -37,7 +43,7 @@
     font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em;
     background:#fff; border:1px solid var(--border); border-radius:5px; padding:1px 5px;
   }
-  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:0 1.2rem 2.4rem}
+  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:1rem 1.2rem 2.4rem}
 </style>
 </head>
 <body>
@@ -48,19 +54,22 @@
 </header>
 
 <main>
-  <p>Застосунок поширюється через AltStore Classic. Це безкоштовно і не
-  потребує App Store, але встановлення складається з двох кроків.</p>
+  <p>Застосунок поширюється через <strong>AltStore Classic</strong>. Це безкоштовно
+  і не потребує App Store: AltStore підписує застосунок сам, ключем Apple ID того,
+  хто встановлює.</p>
 
-  <a class="cta" id="addSource" href="#">Додати джерело в AltStore</a>
-  <p class="hint">Кнопка спрацює, якщо AltStore уже встановлено на цьому iPhone</p>
+  <a class="cta" id="install" href="#">Завантажити та встановити</a>
+  <p class="hint">Кнопка відкриє AltStore і встановить застосунок на цьому iPhone</p>
+
+  <p class="alt"><a id="addSource" href="#">Додати джерело для оновлень</a></p>
 
   <ol>
-    <li>Встановіть <strong>AltStore Classic</strong> за інструкцією з
-        altstore.io. Один раз знадобиться комп'ютер з AltServer, далі
-        оновлення йдуть по Wi-Fi.</li>
-    <li>Відкрийте AltStore, розділ <strong>Sources</strong>, і додайте
-        адресу джерела (кнопка вище або вручну).</li>
-    <li>Знайдіть «Гонорар адвоката» у списку і натисніть
+    <li>Якщо AltStore ще не встановлено — поставте <strong>AltStore Classic</strong>
+        за інструкцією з altstore.io. Один раз знадобиться комп'ютер з AltServer,
+        далі оновлення йдуть по Wi-Fi.</li>
+    <li>Натисніть кнопку «Завантажити та встановити» — AltStore завантажить
+        і встановить застосунок.</li>
+    <li>Відкрийте AltStore, знайдіть «Гонорар адвоката» і натисніть
         <strong>Встановити</strong>.</li>
   </ol>
 
@@ -68,7 +77,7 @@
     <strong>Що варто знати.</strong> Підпис AltStore Classic діє сім днів:
     раз на тиждень застосунок треба оновити в AltStore, інакше він не
     запуститься. Одночасно на пристрої можна тримати не більше трьох таких
-    застосунків.
+    застосунків. Оплата детального розрахунку йде вебспособами.
   </div>
 
   <div class="note">
@@ -84,10 +93,10 @@
 </footer>
 
 <script>
-  // Підставте сюди адресу свого source.json після першого релізу.
-  var SOURCE_URL = "https://github.com/OWNER/REPO/releases/latest/download/source.json";
-  var link = document.getElementById("addSource");
-  link.href = "altstore://source?url=" + encodeURIComponent(SOURCE_URL);
+  var IPA_URL    = "https://github.com/keshkentiy-rgb/gonorar-advokata-ios/releases/latest/download/GonorarAdvokata.ipa";
+  var SOURCE_URL = "https://github.com/keshkentiy-rgb/gonorar-advokata-ios/releases/latest/download/source.json";
+  document.getElementById("install").href  = "altstore://install?url=" + encodeURIComponent(IPA_URL);
+  document.getElementById("addSource").href = "altstore://source?url="  + encodeURIComponent(SOURCE_URL);
 </script>
 </body>
 </html>
