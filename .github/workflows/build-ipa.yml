@@ -1,0 +1,115 @@
+name: Build unsigned IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Версія застосунку, наприклад 1.0.0"
+        required: true
+        default: "1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Забрати код
+        uses: actions/checkout@v4
+
+      - name: Визначити версію і номер збірки
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            VERSION="${{ github.event.inputs.version }}"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Встановити XcodeGen
+        run: brew install xcodegen
+
+      - name: Згенерувати проєкт Xcode
+        run: xcodegen generate
+
+      - name: Зібрати застосунок без підпису
+        run: |
+          xcodebuild \
+            -project GonorarAdvokata.xcodeproj \
+            -scheme GonorarAdvokata \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            MARKETING_VERSION="${{ steps.meta.outputs.version }}" \
+            CURRENT_PROJECT_VERSION="${{ steps.meta.outputs.build }}" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Запакувати в .ipa
+        run: |
+          APP="build/Build/Products/Release-iphoneos/GonorarAdvokata.app"
+          test -d "$APP" || { echo "Застосунок не зібрався"; exit 1; }
+          rm -rf Payload && mkdir Payload
+          cp -R "$APP" Payload/
+          zip -qry GonorarAdvokata.ipa Payload
+          ls -la GonorarAdvokata.ipa
+
+      - name: Скласти джерело AltStore
+        run: |
+          cp Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png icon.png
+          SIZE=$(stat -f%z GonorarAdvokata.ipa)
+          REPO="${{ github.repository }}"
+          TAG="v${{ steps.meta.outputs.version }}"
+          URL="https://github.com/$REPO/releases/download/$TAG/GonorarAdvokata.ipa"
+          python3 altstore/make_source.py \
+            --version "${{ steps.meta.outputs.version }}" \
+            --build   "${{ steps.meta.outputs.build }}" \
+            --date    "${{ steps.meta.outputs.date }}" \
+            --size    "$SIZE" \
+            --url     "$URL" \
+            --icon    "https://github.com/$REPO/releases/download/$TAG/icon.png" \
+            --repo    "https://github.com/$REPO" \
+            --out     source.json
+          cat source.json
+
+      - name: Зберегти як артефакт
+        uses: actions/upload-artifact@v4
+        with:
+          name: GonorarAdvokata-ipa
+          path: |
+            GonorarAdvokata.ipa
+            source.json
+            icon.png
+
+      - name: Опублікувати реліз
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: Гонорар адвоката ${{ steps.meta.outputs.version }}
+          body: |
+            Непідписана збірка для AltStore Classic.
+
+            Версія ${{ steps.meta.outputs.version }} (збірка ${{ steps.meta.outputs.build }}).
+
+            Завантаження .ipa:
+            https://github.com/${{ github.repository }}/releases/latest/download/GonorarAdvokata.ipa
+
+            Джерело AltStore:
+            https://github.com/${{ github.repository }}/releases/latest/download/source.json
+          files: |
+            GonorarAdvokata.ipa
+            source.json
+            icon.png
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
