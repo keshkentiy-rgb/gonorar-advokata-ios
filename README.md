@@ -41,8 +41,8 @@ web/altstore.html               сторінка встановлення для
    `GonorarAdvokata-ipa` з трьома файлами: `GonorarAdvokata.ipa`,
    `source.json`, `icon.png`.
 
-Щоб відразу отримати постійні публічні посилання, замість кнопки
-створіть тег:
+Workflow сам створює реліз `v<версія>` і публікує файли, тому посилання вже
+постійні після першого запуску. Якщо хочете запустити збірку з тегу — створіть тег:
 
 ```
 git tag v1.0.0
@@ -52,11 +52,26 @@ git push origin v1.0.0
 Тоді workflow ще й опублікує реліз, і файли отримають сталі адреси:
 
 ```
-https://github.com/<ваш-акаунт>/<репозиторій>/releases/latest/download/GonorarAdvokata.ipa
-https://github.com/<ваш-акаунт>/<репозиторій>/releases/latest/download/source.json
+https://github.com/keshkentiy-rgb/gonorar-advokata-ios/releases/latest/download/GonorarAdvokata.ipa
+https://github.com/keshkentiy-rgb/gonorar-advokata-ios/releases/latest/download/source.json
 ```
 
 Друга адреса і є **джерелом AltStore**, яке дають користувачам.
+
+## Встановлення одним натисканням
+
+Сторінка встановлення (кнопка «Завантажити та встановити»):
+
+```
+https://keshkentiy-rgb.github.io/gonorar-advokata-ios/web/altstore.html
+```
+
+Пряме посилання, яке відкриває AltStore (використовується на сайті Key
+Legal Factors у розділі «Наші застосунки»):
+
+```
+altstore://install?url=https%3A%2F%2Fgithub.com%2Fkeshkentiy-rgb%2Fgonorar-advokata-ios%2Freleases%2Flatest%2Fdownload%2FGonorarAdvokata.ipa
+```
 
 ## Якщо під рукою є Mac
 
