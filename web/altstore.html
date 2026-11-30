@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Гонорар адвоката для iPhone</title>
+<style>
+  :root{
+    --navy:#0f1f3d; --navy-light:#16294b; --cream:#faf8f3;
+    --gold:#c9a227; --gold-light:#e8c766; --border:rgba(15,31,61,.14);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--cream); color:var(--navy);
+    font-family:Georgia,'Times New Roman',serif; line-height:1.6;
+  }
+  header{
+    background:linear-gradient(160deg,var(--navy-light),var(--navy));
+    color:#fff; padding:2.6rem 1.2rem 2.2rem; text-align:center;
+  }
+  header h1{margin:.6rem 0 .3rem; font-size:1.55rem; font-weight:600}
+  header p{margin:0; color:rgba(255,255,255,.72); font-size:.95rem}
+  .mark{font-size:3rem; color:var(--gold-light); line-height:1}
+  main{max-width:640px; margin:0 auto; padding:1.6rem 1.2rem 3rem}
+  .cta{
+    display:block; text-align:center; background:var(--gold); color:var(--navy);
+    text-decoration:none; font-weight:700; padding:.95rem 1rem;
+    border-radius:12px; margin:1.4rem 0 .6rem; font-size:1.02rem;
+  }
+  .hint{font-size:.85rem; color:#5b6472; text-align:center; margin:0 0 1.8rem}
+  ol{padding-left:1.25rem} li{margin:.55rem 0}
+  .note{
+    background:#fff; border:1px solid var(--border); border-left:4px solid var(--gold);
+    border-radius:10px; padding:.9rem 1rem; margin:1.6rem 0; font-size:.92rem;
+  }
+  code{
+    font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em;
+    background:#fff; border:1px solid var(--border); border-radius:5px; padding:1px 5px;
+  }
+  footer{text-align:center; font-size:.8rem; color:#6b7280; padding:0 1.2rem 2.4rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark">&Sigma;</div>
+  <h1>Гонорар адвоката</h1>
+  <p>Версія для iPhone та iPad</p>
+</header>
+
+<main>
+  <p>Застосунок поширюється через AltStore Classic. Це безкоштовно і не
+  потребує App Store, але встановлення складається з двох кроків.</p>
+
+  <a class="cta" id="addSource" href="#">Додати джерело в AltStore</a>
+  <p class="hint">Кнопка спрацює, якщо AltStore уже встановлено на цьому iPhone</p>
+
+  <ol>
+    <li>Встановіть <strong>AltStore Classic</strong> за інструкцією з
+        altstore.io. Один раз знадобиться комп'ютер з AltServer, далі
+        оновлення йдуть по Wi-Fi.</li>
+    <li>Відкрийте AltStore, розділ <strong>Sources</strong>, і додайте
+        адресу джерела (кнопка вище або вручну).</li>
+    <li>Знайдіть «Гонорар адвоката» у списку і натисніть
+        <strong>Встановити</strong>.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Що варто знати.</strong> Підпис AltStore Classic діє сім днів:
+    раз на тиждень застосунок треба оновити в AltStore, інакше він не
+    запуститься. Одночасно на пристрої можна тримати не більше трьох таких
+    застосунків.
+  </div>
+
+  <div class="note">
+    <strong>Простіший шлях без магазину.</strong> Відкрийте
+    <code>advocalc201.netlify.app</code> у Safari, натисніть «Поділитися»
+    і «На екран «Додому». Калькулятор отримає власну іконку, відкриватиметься
+    на весь екран і не потребуватиме щотижневого оновлення.
+  </div>
+</main>
+
+<footer>
+  Key Legal Factors B.V. &middot; Методика MCDA 2.0 Дениса Кешкентія
+</footer>
+
+<script>
+  // Підставте сюди адресу свого source.json після першого релізу.
+  var SOURCE_URL = "https://github.com/OWNER/REPO/releases/latest/download/source.json";
+  var link = document.getElementById("addSource");
+  link.href = "altstore://source?url=" + encodeURIComponent(SOURCE_URL);
+</script>
+</body>
+</html>
